@@ -1,0 +1,1294 @@
+{
+  "name": "bot-tele",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -336,
+        96
+      ],
+      "id": "bbf75357-d0da-4113-ac94-633d34ba3b28",
+      "name": "Telegram Trigger",
+      "webhookId": "5eaf53bd-a8f9-41ed-a3c5-5f7155a574b1",
+      "credentials": {
+        "telegramApi": {
+          "id": "OMzhgifcmNWvqtQF",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1Hq9kM5vxl0C8VaPr7MHQ-nqIZQ_eKDPVYTDTJK8_21Q",
+          "mode": "list",
+          "cachedResultName": "NLG_TELE_BOT",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Hq9kM5vxl0C8VaPr7MHQ-nqIZQ_eKDPVYTDTJK8_21Q/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "State_Tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Hq9kM5vxl0C8VaPr7MHQ-nqIZQ_eKDPVYTDTJK8_21Q/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "ChatID",
+              "lookupValue": "={{ $json.message.chat.id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -112,
+        96
+      ],
+      "id": "02fb8c33-d5b8-4469-85c1-b9a98ef2dbc0",
+      "name": "Get row(s) in sheet",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "SjUwa1M17V27hKml",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Telegram Trigger').item.json.message.text }}",
+                    "rightValue": "Hallo",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "6f75892f-b1af-4548-bfd5-8728c2d281ef"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "d3a459c0-862f-4ded-bea9-cdf03f1f2fc4",
+                    "leftValue": "={{ $json.State }}#{{ $json.Temp_Nama?.toBoolean() }}",
+                    "rightValue": "MENUNGGU_NAMA#false",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "27272456-710d-42ae-a92a-267d74ee26a2",
+                    "leftValue": "={{ $json.State }}#{{ $('Telegram Trigger').item.json.message.text }}",
+                    "rightValue": "MENUNGGU_MENU#1",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "797db477-8bce-4b7c-939d-8690ab6fa269",
+                    "leftValue": "={{ $json.State }}#{{ $('Telegram Trigger').item.json.message.text }}",
+                    "rightValue": "=MENUNGGU_MENU#2",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "f5a647be-4481-450c-8586-fed0f6843b73",
+                    "leftValue": "={{ $json.State }}#{{ $json.Temp_Produk?.toBoolean() }}",
+                    "rightValue": "MENUNGGU_PRODUCT#false",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "92f67488-9813-4d07-9878-2f17737e14de",
+                    "leftValue": "={{ $json.State }}",
+                    "rightValue": "MENUNGGU_QTY",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        112,
+        32
+      ],
+      "id": "00bca1c7-12ff-4965-bf0b-17f4b7c1d114",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1Hq9kM5vxl0C8VaPr7MHQ-nqIZQ_eKDPVYTDTJK8_21Q",
+          "mode": "list",
+          "cachedResultName": "NLG_TELE_BOT",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Hq9kM5vxl0C8VaPr7MHQ-nqIZQ_eKDPVYTDTJK8_21Q/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "State_Tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Hq9kM5vxl0C8VaPr7MHQ-nqIZQ_eKDPVYTDTJK8_21Q/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ChatID": "={{ $json.result.chat.id }}",
+            "State": "MENUNGGU_NAMA"
+          },
+          "matchingColumns": [
+            "ChatID"
+          ],
+          "schema": [
+            {
+              "id": "ChatID",
+              "displayName": "ChatID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "State",
+              "displayName": "State",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Temp_Nama",
+              "displayName": "Temp_Nama",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Temp_Produk",
+              "displayName": "Temp_Produk",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        560,
+        -384
+      ],
+      "id": "21e7c9a6-6136-4804-b755-c9aeffa9bb0a",
+      "name": "Append state MENUNGGU_NAMA",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "SjUwa1M17V27hKml",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1Hq9kM5vxl0C8VaPr7MHQ-nqIZQ_eKDPVYTDTJK8_21Q",
+          "mode": "list",
+          "cachedResultName": "NLG_TELE_BOT",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Hq9kM5vxl0C8VaPr7MHQ-nqIZQ_eKDPVYTDTJK8_21Q/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "State_Tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Hq9kM5vxl0C8VaPr7MHQ-nqIZQ_eKDPVYTDTJK8_21Q/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ChatID": "={{ $json.result.chat.id }}",
+            "State": "MENUNGGU_MENU",
+            "Temp_Nama": "={{ $('Telegram Trigger').item.json.message.text }}"
+          },
+          "matchingColumns": [
+            "ChatID"
+          ],
+          "schema": [
+            {
+              "id": "ChatID",
+              "displayName": "ChatID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "State",
+              "displayName": "State",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Temp_Nama",
+              "displayName": "Temp_Nama",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Temp_Produk",
+              "displayName": "Temp_Produk",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        560,
+        -192
+      ],
+      "id": "2fdac5dd-cd7b-411e-863e-27e20bb1ebd5",
+      "name": "update state to MENUNGGU_MENU and Temp_Nama",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "SjUwa1M17V27hKml",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1Hq9kM5vxl0C8VaPr7MHQ-nqIZQ_eKDPVYTDTJK8_21Q",
+          "mode": "list",
+          "cachedResultName": "NLG_TELE_BOT",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Hq9kM5vxl0C8VaPr7MHQ-nqIZQ_eKDPVYTDTJK8_21Q/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "State_Tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Hq9kM5vxl0C8VaPr7MHQ-nqIZQ_eKDPVYTDTJK8_21Q/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ChatID": "={{ $json.result.chat.id }}",
+            "State": "MENUNGGU_PRODUCT",
+            "Temp_Nama": "={{ $('Switch').item.json.Temp_Nama }}"
+          },
+          "matchingColumns": [
+            "ChatID"
+          ],
+          "schema": [
+            {
+              "id": "ChatID",
+              "displayName": "ChatID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "State",
+              "displayName": "State",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Temp_Nama",
+              "displayName": "Temp_Nama",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Temp_Produk",
+              "displayName": "Temp_Produk",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        560,
+        0
+      ],
+      "id": "8040c6dc-160d-4df4-8b59-1d21085c3136",
+      "name": "update state to MENUNGGU_MENU and Temp_Nama1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "SjUwa1M17V27hKml",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1Hq9kM5vxl0C8VaPr7MHQ-nqIZQ_eKDPVYTDTJK8_21Q",
+          "mode": "list",
+          "cachedResultName": "NLG_TELE_BOT",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Hq9kM5vxl0C8VaPr7MHQ-nqIZQ_eKDPVYTDTJK8_21Q/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "State_Tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Hq9kM5vxl0C8VaPr7MHQ-nqIZQ_eKDPVYTDTJK8_21Q/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ChatID": "={{ $json.result.chat.id }}",
+            "State": "MENUNGGU_QTY",
+            "Temp_Nama": "={{ $('Switch').item.json.Temp_Nama }}",
+            "Temp_Produk": "={{ $('Telegram Trigger').item.json.message.text }}"
+          },
+          "matchingColumns": [
+            "ChatID"
+          ],
+          "schema": [
+            {
+              "id": "ChatID",
+              "displayName": "ChatID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "State",
+              "displayName": "State",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Temp_Nama",
+              "displayName": "Temp_Nama",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Temp_Produk",
+              "displayName": "Temp_Produk",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        784,
+        288
+      ],
+      "id": "691ce82c-e398-442c-927e-cde3bd6de144",
+      "name": "update temp_product dan state = MENUNGGU_QTY",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "SjUwa1M17V27hKml",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const nama = $json.Temp_Nama;\nconst productID = $json.Temp_Produk;\nconst qty = parseInt($('Telegram Trigger').item.json.message.text);\nconst productPrice = {\n  \"1\": 100000,\n  \"2\": 50000\n};\n\nconst productName = {\n  \"1\": \"Doliz Tipe A\",\n  \"2\": \"Doliz Tipe B\"\n};\n\nconst hargaProduct = productPrice[productID]\nconst total = qty * hargaProduct;\nconst namaProduct = productName[productID];\n\nconst tanggalTrx =  new Date($('Telegram Trigger').item.json.message.date * 1000)\n\nreturn {\n  nama,\n  namaProduct,\n  hargaProduct: hargaProduct.toLocaleString('id-ID'),\n  total,\n  qty,\n  displayTotal: total.toLocaleString('id-ID'),\n  tanggalTrx\n}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        560,
+        672
+      ],
+      "id": "8ad1ce68-59c4-45e9-b709-34e684f4c387",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1Hq9kM5vxl0C8VaPr7MHQ-nqIZQ_eKDPVYTDTJK8_21Q",
+          "mode": "list",
+          "cachedResultName": "NLG_TELE_BOT",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Hq9kM5vxl0C8VaPr7MHQ-nqIZQ_eKDPVYTDTJK8_21Q/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1868307753,
+          "mode": "list",
+          "cachedResultName": "Data_Transaksi",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Hq9kM5vxl0C8VaPr7MHQ-nqIZQ_eKDPVYTDTJK8_21Q/edit#gid=1868307753"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Nama": "={{ $('Code in JavaScript').item.json.nama }}",
+            "Produk yang dipesan": "={{ $('Code in JavaScript').item.json.namaProduct }}",
+            "Harga": "={{ $('Code in JavaScript').item.json.hargaProduct }}",
+            "Qty": "={{ $('Code in JavaScript').item.json.qty }}",
+            "Total Transaksi": "={{ $('Code in JavaScript').item.json.displayTotal }}",
+            "Tanggal Transaksi": "={{ $('Code in JavaScript').item.json.tanggalTrx }}"
+          },
+          "matchingColumns": [
+            "ChatID"
+          ],
+          "schema": [
+            {
+              "id": "Nama",
+              "displayName": "Nama",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Produk yang dipesan",
+              "displayName": "Produk yang dipesan",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Harga",
+              "displayName": "Harga",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Qty",
+              "displayName": "Qty",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Total Transaksi",
+              "displayName": "Total Transaksi",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Tanggal Transaksi",
+              "displayName": "Tanggal Transaksi",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1008,
+        672
+      ],
+      "id": "789c5eb0-467f-4611-ae5d-847606156cc9",
+      "name": "update sheet data transaction",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "SjUwa1M17V27hKml",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1Hq9kM5vxl0C8VaPr7MHQ-nqIZQ_eKDPVYTDTJK8_21Q",
+          "mode": "list",
+          "cachedResultName": "NLG_TELE_BOT",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Hq9kM5vxl0C8VaPr7MHQ-nqIZQ_eKDPVYTDTJK8_21Q/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "State_Tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Hq9kM5vxl0C8VaPr7MHQ-nqIZQ_eKDPVYTDTJK8_21Q/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ChatID": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+            "Temp_Nama": "",
+            "Temp_Produk": "",
+            "State": ""
+          },
+          "matchingColumns": [
+            "ChatID"
+          ],
+          "schema": [
+            {
+              "id": "ChatID",
+              "displayName": "ChatID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "State",
+              "displayName": "State",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Temp_Nama",
+              "displayName": "Temp_Nama",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Temp_Produk",
+              "displayName": "Temp_Produk",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1232,
+        672
+      ],
+      "id": "2e0eb134-3fd8-4165-b968-6c5585a9f286",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "SjUwa1M17V27hKml",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "=Terima kasih telah menghubungi asistant Niagamas.\n\nAnda bisa memulai chat baru lagi dengan ketika \"Hallo\"",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1456,
+        672
+      ],
+      "id": "e34366d1-9556-4a0f-907a-aa780dd356b1",
+      "name": "END Message",
+      "webhookId": "988540ba-ad70-49fa-b4e6-496dc12f2dfd",
+      "credentials": {
+        "telegramApi": {
+          "id": "OMzhgifcmNWvqtQF",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "Halo boleh tahu dengan siapa saya berbicara?",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        336,
+        -384
+      ],
+      "id": "de27f7b3-6b21-4e18-9afa-ad728a1eec87",
+      "name": "Send message halo",
+      "webhookId": "4706d6e4-6e1b-4b1f-99a0-a4e80078d4c1",
+      "credentials": {
+        "telegramApi": {
+          "id": "OMzhgifcmNWvqtQF",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.ChatID }}",
+        "text": "=Halo, selamat datang {{ $('Telegram Trigger').item.json.message.text }} di NLG Bot Asistant.\nSilahkan pilih menu dibawah ini untuk memulai percakapan:\n1. Transaksi\n2. Keluhan",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        336,
+        -192
+      ],
+      "id": "6301f964-ab66-43a4-b83f-03770034b055",
+      "name": "Send message menu",
+      "webhookId": "988540ba-ad70-49fa-b4e6-496dc12f2dfd",
+      "credentials": {
+        "telegramApi": {
+          "id": "OMzhgifcmNWvqtQF",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.ChatID }}",
+        "text": "=Silahkan pilih produk yang ingin dibeli:\n1.\tDoliz Tipe A – Rp 100.000\n2.\tDaiden Tipe B – Rp 50.000",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        336,
+        0
+      ],
+      "id": "e4ebf71c-d36d-45f8-8f46-eca2228f9440",
+      "name": "Send message product",
+      "webhookId": "988540ba-ad70-49fa-b4e6-496dc12f2dfd",
+      "credentials": {
+        "telegramApi": {
+          "id": "OMzhgifcmNWvqtQF",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.ChatID }}",
+        "text": "=Maaf untuk saat ini, menu tidak tersedia",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        336,
+        192
+      ],
+      "id": "1515cafc-081a-42fa-97ee-748a69ca7e68",
+      "name": "Send message invalid menu",
+      "webhookId": "988540ba-ad70-49fa-b4e6-496dc12f2dfd",
+      "credentials": {
+        "telegramApi": {
+          "id": "OMzhgifcmNWvqtQF",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.ChatID }}",
+        "text": "=Silahkan tentukan quantity (ketik angka 1 – 5):",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        560,
+        288
+      ],
+      "id": "dd6f7f92-0aee-466a-b950-bb9eb24bc6dd",
+      "name": "Send message quantity",
+      "webhookId": "988540ba-ad70-49fa-b4e6-496dc12f2dfd",
+      "credentials": {
+        "telegramApi": {
+          "id": "OMzhgifcmNWvqtQF",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Switch').item.json.ChatID }}",
+        "text": "=Berikut tagihan yang perlu Anda bayar:\nPembelian produk:\n{{ $json.namaProduct }} – Rp {{ $json.hargaProduct }} x {{ $json.qty }} qty = Rp {{ $json.displayTotal }} \nTotal : Rp {{ $json.displayTotal }}\n\nUntuk memproses transaksi, silahkan lakukan transfer ke rekening berikut:\nNo. Rekening: 012345678 \nAtas Nama: PT. ABCDE \nBank : BCA\n",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        784,
+        672
+      ],
+      "id": "7292abe2-ccdd-46d2-b7c2-b13dcc9a917a",
+      "name": "Send message summary",
+      "webhookId": "988540ba-ad70-49fa-b4e6-496dc12f2dfd",
+      "credentials": {
+        "telegramApi": {
+          "id": "OMzhgifcmNWvqtQF",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "3643465c-587f-4812-834e-a49bc14011ce",
+              "leftValue": "={{ $('Telegram Trigger').item.json.message.text.toNumber() }}",
+              "rightValue": 5,
+              "operator": {
+                "type": "number",
+                "operation": "lte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        336,
+        768
+      ],
+      "id": "4527d25e-210e-46bd-95d0-556986fbf7f0",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Switch').item.json.ChatID }}",
+        "text": "=Anda Tidak boleh menginputkan qty lebih dari 5",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        480,
+        1184
+      ],
+      "id": "7b15d805-4ad6-4074-a05b-387209b45e3e",
+      "name": "Send message summary1",
+      "webhookId": "988540ba-ad70-49fa-b4e6-496dc12f2dfd",
+      "credentials": {
+        "telegramApi": {
+          "id": "OMzhgifcmNWvqtQF",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "3643465c-587f-4812-834e-a49bc14011ce",
+              "leftValue": "={{ [\"1\", \"2\"].includes($('Telegram Trigger').item.json.message.text) }}",
+              "rightValue": "=1",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        336,
+        384
+      ],
+      "id": "2c59d9ae-f4ae-4117-9b32-238f613c0fc8",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Switch').item.json.ChatID }}",
+        "text": "=Menu atau product tidak tersedia",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        560,
+        480
+      ],
+      "id": "48c857e8-c968-414d-9f3c-b048b8e3c665",
+      "name": "Send message summary2",
+      "webhookId": "988540ba-ad70-49fa-b4e6-496dc12f2dfd",
+      "credentials": {
+        "telegramApi": {
+          "id": "OMzhgifcmNWvqtQF",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Send message halo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send message menu",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send message product",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send message invalid menu",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Send message summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "update sheet data transaction": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "update state to MENUNGGU_MENU and Temp_Nama": {
+      "main": [
+        []
+      ]
+    },
+    "update state to MENUNGGU_MENU and Temp_Nama1": {
+      "main": [
+        []
+      ]
+    },
+    "update temp_product dan state = MENUNGGU_QTY": {
+      "main": [
+        []
+      ]
+    },
+    "Append state MENUNGGU_NAMA": {
+      "main": [
+        []
+      ]
+    },
+    "END Message": {
+      "main": [
+        []
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "END Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send message halo": {
+      "main": [
+        [
+          {
+            "node": "Append state MENUNGGU_NAMA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send message menu": {
+      "main": [
+        [
+          {
+            "node": "update state to MENUNGGU_MENU and Temp_Nama",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send message product": {
+      "main": [
+        [
+          {
+            "node": "update state to MENUNGGU_MENU and Temp_Nama1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send message invalid menu": {
+      "main": [
+        []
+      ]
+    },
+    "Send message quantity": {
+      "main": [
+        [
+          {
+            "node": "update temp_product dan state = MENUNGGU_QTY",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send message summary": {
+      "main": [
+        [
+          {
+            "node": "update sheet data transaction",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send message summary1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Send message quantity",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send message summary2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "38139aed-234b-44e3-9560-514a21fee888",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0d281d2f494333dc69c7e434e0f5a22de00aad2100a5ee9a91503255e48de2de"
+  },
+  "id": "1RUxkB8OXL5YCgzh",
+  "tags": []
+}
